@@ -110,11 +110,11 @@
                 Grid.Row="3"
                 Grid.ColumnSpan="3"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <numcontrols:IntEntry
                         x:Name="EnteredClipFrameRateFPSEntry"
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         MinValue="1"
                         MaxValue="1000"
@@ -122,12 +122,13 @@
                         ValueChangedCommand="{Binding ClipFrameRateFPSChangedCommand}">
                     </numcontrols:IntEntry>
                     <Label 
+                        Grid.Column="1"
                         Text="FPS"
                         Style="{StaticResource LabelSmall}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,8,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
 

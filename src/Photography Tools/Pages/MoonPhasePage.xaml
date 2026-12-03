@@ -69,12 +69,14 @@
                 <Border
                     Grid.Row="1"
                     Style="{StaticResource EntryBorder}">
-                    <HorizontalStackLayout
-                        HorizontalOptions="Center">
+                    <Grid
+                        ColumnDefinitions="*,*"
+                        RowDefinitions="*">
                         <DatePicker
                             x:Name="SelectedDatePicker"
                             Date="{Binding SelectedDate}"
-                            FontSize="Medium">
+                            FontSize="Medium"
+                            HorizontalOptions="{OnPlatform Default='Start', WinUI='End'}">
                             <DatePicker.Behaviors>
                                 <toolkit:EventToCommandBehavior 
                                     EventName="DateSelected"
@@ -84,6 +86,7 @@
                             </DatePicker.Behaviors>
                         </DatePicker>
                         <TimePicker
+                            Grid.Column="1"
                             x:Name="SelectedTimePicker"
                             Format="HH:mm"
                             Time="{Binding SelectedTime}"
@@ -96,7 +99,7 @@
                                 />
                             </TimePicker.Behaviors>
                         </TimePicker>
-                    </HorizontalStackLayout>
+                    </Grid>
                 </Border>
 
                 <Border

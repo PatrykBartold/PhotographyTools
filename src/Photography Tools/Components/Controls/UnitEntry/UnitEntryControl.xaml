@@ -7,23 +7,24 @@
     x:Class="Photography_Tools.Components.Controls.UnitEntry.UnitEntryControl"
     x:TypeArguments="x:Double">
 
-    <FlexLayout
-        Direction="Row"
-        Margin="5">
+    <Grid
+        ColumnDefinitions="*, auto"
+        RowDefinitions="*">
 
         <Entry
-            FlexLayout.Grow="1"
             x:Name="UnitEntry"
             Style="{StaticResource StandardEntry}"
             TextChanged="UnitEntry_TextChanged"
             Unfocused="UnitEntry_Unfocused"
+            Margin="0,5,0,0"
         />
 
         <Picker
             Grid.Column="1"
             x:Name="UnitPicker"
-            HorizontalTextAlignment="Center"
+            HorizontalTextAlignment="Start"
             SelectedIndexChanged="PickerIndexChanged"
-        />
-    </FlexLayout>
+            Margin="{OnPlatform Default='0', Android='-10,9,-10,0'}">
+        </Picker>
+    </Grid>
 </controls:NumEntryBase>

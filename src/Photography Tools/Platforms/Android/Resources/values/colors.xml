@@ -1,6 +1,65 @@
-<?xml version="1.0" encoding="utf-8"?>
+<?xml version="1.0" encoding="utf-8" ?>
 <resources>
-    <color name="colorPrimary">#0a48eb</color>
-    <color name="colorPrimaryDark">#2881ff</color>
-    <color name="colorAccent">#51a5ff</color>
+
+	<!-- Original Android theme colors -->
+	<color name="colorPrimary">#0a48eb</color>
+	<color name="colorPrimaryDark">#2881ff</color>
+	<color name="colorAccent">#51a5ff</color>
+
+	<!-- Material 3 Light Primary -->
+	<color name="m3_sys_color_light_primary">#0a48eb</color>
+	<color name="m3_sys_color_light_on_primary">#FFFFFF</color>
+	<color name="m3_sys_color_light_primary_container">#DCE5FF</color>
+	<color name="m3_sys_color_light_on_primary_container">#00164D</color>
+
+	<!-- Material 3 Dark Primary -->
+	<color name="m3_sys_color_dark_primary">#0a48eb</color>
+	<color name="m3_sys_color_dark_on_primary">#001D4D</color>
+	<color name="m3_sys_color_dark_primary_container">#0039B5</color>
+	<color name="m3_sys_color_dark_on_primary_container">#DCE5FF</color>
+
+	<!-- Material 3 Light Secondary -->
+	<color name="m3_sys_color_light_secondary">#51a5ff</color>
+	<color name="m3_sys_color_light_on_secondary">#002D5C</color>
+	<color name="m3_sys_color_light_secondary_container">#D5E7FF</color>
+	<color name="m3_sys_color_light_on_secondary_container">#001C3B</color>
+
+	<!-- Material 3 Dark Secondary -->
+	<color name="m3_sys_color_dark_secondary">#51a5ff</color>
+	<color name="m3_sys_color_dark_on_secondary">#002D5C</color>
+	<color name="m3_sys_color_dark_secondary_container">#004786</color>
+	<color name="m3_sys_color_dark_on_secondary_container">#D5E7FF</color>
+
+	<!-- Material 3 Light Tertiary -->
+	<color name="m3_sys_color_light_tertiary">#11235a</color>
+	<color name="m3_sys_color_light_on_tertiary">#FFFFFF</color>
+	<color name="m3_sys_color_light_tertiary_container">#DCE2FF</color>
+	<color name="m3_sys_color_light_on_tertiary_container">#00164D</color>
+
+	<!-- Material 3 Dark Tertiary -->
+	<color name="m3_sys_color_dark_tertiary">#B8C4FF</color>
+	<color name="m3_sys_color_dark_on_tertiary">#172B66</color>
+	<color name="m3_sys_color_dark_tertiary_container">#2D4380</color>
+	<color name="m3_sys_color_dark_on_tertiary_container">#DCE2FF</color>
+
+	<!-- Material 3 Light Surface -->
+	<color name="m3_sys_color_light_surface">#F8F9FF</color>
+	<color name="m3_sys_color_light_on_surface">#191C24</color>
+	<color name="m3_sys_color_light_surface_variant">#E1E5F0</color>
+	<color name="m3_sys_color_light_on_surface_variant">#434955</color>
+	<color name="m3_sys_color_light_outline">#f2f2f2</color>
+	<color name="m3_sys_color_light_outline_variant">#C3C9D6</color>
+
+	<!-- Material 3 Dark Surface -->
+	<color name="m3_sys_color_dark_surface">#101522</color>
+	<color name="m3_sys_color_dark_on_surface">#E1E6F3</color>
+	<color name="m3_sys_color_dark_surface_variant">#434955</color>
+	<color name="m3_sys_color_dark_on_surface_variant">#C3C9D6</color>
+	<color name="m3_sys_color_dark_outline">#3A3A3A</color>
+	<color name="m3_sys_color_dark_outline_variant">#434955</color>
+
+	<!-- Android Control States -->
+	<color name="colorControlActivated">#0a48eb</color>
+	<color name="colorControlNormal">#737B8B</color>
+
 </resources>

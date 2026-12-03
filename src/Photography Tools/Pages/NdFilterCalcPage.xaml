@@ -259,12 +259,12 @@
                 Style="{StaticResource LabelMediumBoldMargin}"
             />
 
-            <FlexLayout
-                Margin="0,0,0,10"
-                Direction="Row">
+            <Grid
+                ColumnDefinitions="*,75"
+                RowDefinitions="*"
+                Margin="0,0,0,10">
 
                 <Border
-                    FlexLayout.Grow="1"
                     Style="{StaticResource EntryBorder}"
                     Margin="0,0,5,0">
                     <Picker
@@ -277,10 +277,11 @@
 
                 <Button
                     Text="Add"
+                    Grid.Column="1"
                     Command="{Binding AddFilterCommand}"
                     CommandParameter="{Binding FilterToAddName}"
                 />
-            </FlexLayout>
+            </Grid>
   
             <CollectionView
                 Grid.Row="6"

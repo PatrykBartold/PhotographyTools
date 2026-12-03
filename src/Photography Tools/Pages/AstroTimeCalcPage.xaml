@@ -93,17 +93,18 @@
                 Grid.ColumnSpan="2"
                 Padding="10"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout 
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="auto,*"
+                    RowDefinitions="*">
                     <Label
                         Text="F"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="0,0,10,0"
+                        Margin="0,5,10,0"
                     />
                     <Picker
                         x:Name="AperturePicker"
-                        FlexLayout.Grow="1"
+                        Grid.Column="1"
                         ItemsSource="{Binding Apertures}"
                         SelectedItem="{Binding UserInput.Lens.Aperture}"
                         HorizontalTextAlignment="Center"
@@ -116,7 +117,7 @@
                             />
                         </Picker.Behaviors>
                     </Picker>
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Border
@@ -125,23 +126,24 @@
                 Grid.ColumnSpan="2"
                 Style="{StaticResource EntryBorder}">
 
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <numcontrols:DoubleEntry
                         x:Name="DeclinationEntry"
-                        FlexLayout.Grow="1"
-                        Margin="0,5"
+                        Margin="0"
                         MaxValue="90"
                         MinValue="-90"
                         EntryValue="{Binding UserInput.Decilination}"
                         ValueChangedCommand="{Binding DecilinationTextChangedCommand}">
                     </numcontrols:DoubleEntry>
                     <Label 
+                        Grid.Column="1"
                         Text="°"
                         Style="{StaticResource LabelMediumBold}"
-                        Margin="5,10"
+                        Margin="{OnPlatform Default='5,10', Android='-5,15,15,0'}"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Label
@@ -171,21 +173,22 @@
                 Grid.Row="7"
                 Grid.ColumnSpan="2"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout 
-                    Direction="Row">
+                <Grid 
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <Entry
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         Text="{Binding NpfRuleH}"
                         Style="{StaticResource StandardReadonlyEntry}">
                     </Entry>
-                    <Label 
+                    <Label
+                        Grid.Column="1"
                         Text="s"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,5,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Border
@@ -193,21 +196,22 @@
                 Grid.Column="2"
                 Grid.ColumnSpan="2"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <Entry
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         Text="{Binding NpfRuleM}"
                         Style="{StaticResource StandardReadonlyEntry}">
                     </Entry>
-                    <Label 
+                    <Label
+                        Grid.Column="1"
                         Text="s"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,5,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Border
@@ -215,21 +219,22 @@
                 Grid.Column="4"
                 Grid.ColumnSpan="2"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <Entry
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         Text="{Binding NpfRuleS}"
                         Style="{StaticResource StandardReadonlyEntry}">
                     </Entry>
-                    <Label 
+                    <Label
+                        Grid.Column="1"
                         Text="s"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,5,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Label
@@ -259,21 +264,22 @@
                 Grid.Row="9"
                 Grid.ColumnSpan="2"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <Entry
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         Text="{Binding Rule200}"
                         Style="{StaticResource StandardReadonlyEntry}">
                     </Entry>
                     <Label 
+                        Grid.Column="1"
                         Text="s"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,5,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Border
@@ -281,21 +287,22 @@
                 Grid.Column="2"
                 Grid.ColumnSpan="2"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <Entry
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         Text="{Binding Rule300}"
                         Style="{StaticResource StandardReadonlyEntry}">
                     </Entry>
                     <Label 
+                        Grid.Column="1"
                         Text="s"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,5,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Border
@@ -303,21 +310,22 @@
                 Grid.Column="4"
                 Grid.ColumnSpan="2"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout 
-                    Direction="Row">
+                <Grid 
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <Entry
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         Text="{Binding Rule500}"
                         Style="{StaticResource StandardReadonlyEntry}">
                     </Entry>
                     <Label 
+                        Grid.Column="1"
                         Text="s"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,5,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
         </Grid>
     </ScrollView>

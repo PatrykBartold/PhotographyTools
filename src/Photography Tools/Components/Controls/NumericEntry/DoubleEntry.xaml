@@ -13,5 +13,6 @@
         TextChanged="NumEntry_TextChanged"
         Unfocused="NumEntry_Unfocused"
         Style="{StaticResource StandardEntry}"
+        Margin="0,5,0,0"
     />
 </controls:NumEntryBase>

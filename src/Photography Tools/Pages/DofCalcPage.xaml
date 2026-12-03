@@ -107,17 +107,18 @@
                 Grid.ColumnSpan="2"
                 Padding="10"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="auto,*"
+                    RowDefinitions="*">
                     <Label 
                         Text="F"
                         Style="{StaticResource LabelMedium}"
                         VerticalTextAlignment="Center"
-                        Margin="0,0,5,0"
+                        Margin="0,5,5,0"
                     />
                     <Picker
                         x:Name="AperturePicker"
-                        FlexLayout.Grow="1"
+                        Grid.Column="1"
                         ItemsSource="{Binding Apertures}"
                         SelectedItem="{Binding UserInput.DofCalcInput.LensInfo.Aperture}"
                         HorizontalTextAlignment="Center"
@@ -130,7 +131,7 @@
                             />
                         </Picker.Behaviors>
                     </Picker>
-                </FlexLayout>
+                </Grid>
             </Border>
             
             <Label
@@ -194,11 +195,11 @@
                 Grid.ColumnSpan="2"
                 IsVisible="{Binding UserInput.IsAdvancedModeEnabled}"
                 Style="{StaticResource EntryBorder}">
-                <FlexLayout
-                    Direction="Row">
+                <Grid
+                    ColumnDefinitions="*,auto"
+                    RowDefinitions="*">
                     <numcontrols:IntEntry
                         x:Name="VisualAcuityEntry"
-                        FlexLayout.Grow="1"
                         Margin="0,5"
                         EntryValue="{Binding UserInput.VisualAcuityLpPerMM}"
                         MinValue="1"
@@ -206,12 +207,13 @@
                         ValueChangedCommand="{Binding VisualAcuityLpPerMMChangedCommand}">
                     </numcontrols:IntEntry>
                     <Label 
+                        Grid.Column="1"
                         Text="lp/mm"
                         Style="{StaticResource LabelSmall}"
                         VerticalTextAlignment="Center"
-                        Margin="5,0"
+                        Margin="5,8,5,0"
                     />
-                </FlexLayout>
+                </Grid>
             </Border>
 
             <Label
