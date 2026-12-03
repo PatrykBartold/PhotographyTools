@@ -6,45 +6,45 @@ namespace PhotographyToolsTests.HelpersTests;
 public class ParseHelperTests
 {
     [Theory]
-    [InlineData("0.0", 0)]
-    [InlineData("0,0", 0)]
-    [InlineData("0.01", 0.01)]
-    [InlineData("0,01", 0.01)]
-    [InlineData("-0.01", -0.01)]
-    [InlineData("-0,01", -0.01)]
-    [InlineData("0.00001", 0.00001)]
-    [InlineData("45468.379684", 45468.379684)]
-    [InlineData("45468,379684", 45468.379684)]
-    [InlineData("-45468.379684", -45468.379684)]
-    [InlineData("-45468,379684", -45468.379684)]
-    [InlineData("45 468,379684", 45468.379684)]
-    [InlineData("45 468.379684", 45468.379684)]
-    [InlineData("45,468,379684", 45468.379684)]
-    [InlineData("45,468.379684", 45468.379684)]
-    [InlineData("45.468,379684", 45468.379684)]
-    [InlineData("-45 468,379684", -45468.379684)]
-    [InlineData("-45 468.379684", -45468.379684)]
-    [InlineData("-45,468,379684", -45468.379684)]
-    [InlineData("-45,468.379684", -45468.379684)]
-    [InlineData("-45.468,379684", -45468.379684)]
-    [InlineData("+45.468,379684", 45468.379684)]
-    [InlineData("1234.56", 1234.56)]
-    [InlineData("+1234.56", 1234.56)]
-    [InlineData("1234,56", 1234.56)]
-    [InlineData("+1234,56", 1234.56)]
-    [InlineData("1.234,56", 1234.56)]
-    [InlineData("1 234,56", 1234.56)]
-    [InlineData("1'234.56", 1234.56)]
-    [InlineData("1 234,56", 1234.56)]
-    [InlineData("1,23,456.78", 123456.78)]
-    [InlineData("1,234.56", 1234.56)]
-    [InlineData("1234.567", 1234.567)]
-    [InlineData("-12,445.68", -12445.68)]
-    [InlineData("-12 445,68", -12445.68)]
-    [InlineData("123,456,789.0", 123456789)]
-    [InlineData("0.00000000000000000001", 0.00000000000000000001)]
-    [InlineData("0,00000000000000000001", 0.00000000000000000001)]
-    public void TryParseDifferentCulture_ShouldReturnTrueAndParsedValueAsDecimal(string input, decimal expected)
+    [InlineData("0.0", "0.0")]
+    [InlineData("0,0", "0.0")]
+    [InlineData("0.01", "0.01")]
+    [InlineData("0,01", "0.01")]
+    [InlineData("-0.01", "-0.01")]
+    [InlineData("-0,01", "-0.01")]
+    [InlineData("0.00001", "0.00001")]
+    [InlineData("45468.379684", "45468.379684")]
+    [InlineData("45468,379684", "45468.379684")]
+    [InlineData("-45468.379684", "-45468.379684")]
+    [InlineData("-45468,379684", "-45468.379684")]
+    [InlineData("45 468,379684", "45468.379684")]
+    [InlineData("45 468.379684", "45468.379684")]
+    [InlineData("45,468,379684", "45468.379684")]
+    [InlineData("45,468.379684", "45468.379684")]
+    [InlineData("45.468,379684", "45468.379684")]
+    [InlineData("-45 468,379684", "-45468.379684")]
+    [InlineData("-45 468.379684", "-45468.379684")]
+    [InlineData("-45,468,379684", "-45468.379684")]
+    [InlineData("-45,468.379684", "-45468.379684")]
+    [InlineData("-45.468,379684", "-45468.379684")]
+    [InlineData("+45.468,379684", "45468.379684")]
+    [InlineData("1234.56", "1234.56")]
+    [InlineData("+1234.56", "1234.56")]
+    [InlineData("1234,56", "1234.56")]
+    [InlineData("+1234,56", "1234.56")]
+    [InlineData("1.234,56", "1234.56")]
+    [InlineData("1 234,56", "1234.56")]
+    [InlineData("1'234.56", "1234.56")]
+    [InlineData("1 234,56", "1234.56")]
+    [InlineData("1,23,456.78", "123456.78")]
+    [InlineData("1,234.56", "1234.56")]
+    [InlineData("1234.567", "1234.567")]
+    [InlineData("-12,445.68", "-12445.68")]
+    [InlineData("-12 445,68", "-12445.68")]
+    [InlineData("123,456,789.0", "123456789.0")]
+    [InlineData("0.00000000000000000001", "0.00000000000000000001")]
+    [InlineData("0,00000000000000000001", "0.00000000000000000001")]
+    public void TryParseDifferentCulture_ShouldReturnTrueAndParsedValueAsDecimal(string input, string expected)
     {
         bool tryParseActualUs = ParseHelper.TryParseDifferentCulture(input, out decimal actualUs, new CultureInfo("en-US"));
         bool tryParseActualPl = ParseHelper.TryParseDifferentCulture(input, out decimal actualPl, new CultureInfo("pl-PL"));
@@ -56,15 +56,15 @@ public class ParseHelperTests
         bool tryParseActualFr = ParseHelper.TryParseDifferentCulture(input, out decimal actualFr, new CultureInfo("fr"));
         bool tryParseActualNqo = ParseHelper.TryParseDifferentCulture(input, out decimal actualNqo, new CultureInfo("nqo"));
 
-        Assert.Equal(expected, actualUs, 20);
-        Assert.Equal(expected, actualPl, 20);
-        Assert.Equal(expected, actualDe, 20);
-        Assert.Equal(expected, actualDe_CH, 20);
-        Assert.Equal(expected, actualAf, 20);
-        Assert.Equal(expected, actualAr, 20);
-        Assert.Equal(expected, actualAr_DZ, 20);
-        Assert.Equal(expected, actualFr, 20);
-        Assert.Equal(expected, actualNqo, 20);
+        Assert.Equal(expected, actualUs.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualPl.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualDe.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualDe_CH.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualAf.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualAr.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualAr_DZ.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualFr.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualNqo.ToString(CultureInfo.InvariantCulture));
         Assert.True(tryParseActualUs);
         Assert.True(tryParseActualPl);
         Assert.True(tryParseActualDe);
@@ -77,45 +77,45 @@ public class ParseHelperTests
     }
 
     [Theory]
-    [InlineData("0.0", 0)]
-    [InlineData("0,0", 0)]
-    [InlineData("0.01", 0.01)]
-    [InlineData("0,01", 0.01)]
-    [InlineData("-0.01", -0.01)]
-    [InlineData("-0,01", -0.01)]
-    [InlineData("0.00001", 0.00001)]
-    [InlineData("45468.379684", 45468.379684)]
-    [InlineData("45468,379684", 45468.379684)]
-    [InlineData("-45468.379684", -45468.379684)]
-    [InlineData("-45468,379684", -45468.379684)]
-    [InlineData("45 468,379684", 45468.379684)]
-    [InlineData("45 468.379684", 45468.379684)]
-    [InlineData("45,468,379684", 45468.379684)]
-    [InlineData("45,468.379684", 45468.379684)]
-    [InlineData("45.468,379684", 45468.379684)]
-    [InlineData("-45 468,379684", -45468.379684)]
-    [InlineData("-45 468.379684", -45468.379684)]
-    [InlineData("-45,468,379684", -45468.379684)]
-    [InlineData("-45,468.379684", -45468.379684)]
-    [InlineData("-45.468,379684", -45468.379684)]
-    [InlineData("+45.468,379684", 45468.379684)]
-    [InlineData("1234.56", 1234.56)]
-    [InlineData("+1234.56", 1234.56)]
-    [InlineData("1234,56", 1234.56)]
-    [InlineData("+1234,56", 1234.56)]
-    [InlineData("1.234,56", 1234.56)]
-    [InlineData("1 234,56", 1234.56)]
-    [InlineData("1'234.56", 1234.56)]
-    [InlineData("1 234,56", 1234.56)]
-    [InlineData("1,23,456.78", 123456.78)]
-    [InlineData("1,234.56", 1234.56)]
-    [InlineData("1234.567", 1234.567)]
-    [InlineData("-12,445.68", -12445.68)]
-    [InlineData("-12 445,68", -12445.68)]
-    [InlineData("123,456,789.0", 123456789)]
-    [InlineData("0.00000000000000000001", 0.00000000000000000001)]
-    [InlineData("0,00000000000000000001", 0.00000000000000000001)]
-    public void ParseDifferentCulture_ShouldReturnParsedValueAsDecimal(string input, decimal expected)
+    [InlineData("0.0", "0.0")]
+    [InlineData("0,0", "0.0")]
+    [InlineData("0.01", "0.01")]
+    [InlineData("0,01", "0.01")]
+    [InlineData("-0.01", "-0.01")]
+    [InlineData("-0,01", "-0.01")]
+    [InlineData("0.00001", "0.00001")]
+    [InlineData("45468.379684", "45468.379684")]
+    [InlineData("45468,379684", "45468.379684")]
+    [InlineData("-45468.379684", "-45468.379684")]
+    [InlineData("-45468,379684", "-45468.379684")]
+    [InlineData("45 468,379684", "45468.379684")]
+    [InlineData("45 468.379684", "45468.379684")]
+    [InlineData("45,468,379684", "45468.379684")]
+    [InlineData("45,468.379684", "45468.379684")]
+    [InlineData("45.468,379684", "45468.379684")]
+    [InlineData("-45 468,379684", "-45468.379684")]
+    [InlineData("-45 468.379684", "-45468.379684")]
+    [InlineData("-45,468,379684", "-45468.379684")]
+    [InlineData("-45,468.379684", "-45468.379684")]
+    [InlineData("-45.468,379684", "-45468.379684")]
+    [InlineData("+45.468,379684", "45468.379684")]
+    [InlineData("1234.56", "1234.56")]
+    [InlineData("+1234.56", "1234.56")]
+    [InlineData("1234,56", "1234.56")]
+    [InlineData("+1234,56", "1234.56")]
+    [InlineData("1.234,56", "1234.56")]
+    [InlineData("1 234,56", "1234.56")]
+    [InlineData("1'234.56", "1234.56")]
+    [InlineData("1 234,56", "1234.56")]
+    [InlineData("1,23,456.78", "123456.78")]
+    [InlineData("1,234.56", "1234.56")]
+    [InlineData("1234.567", "1234.567")]
+    [InlineData("-12,445.68", "-12445.68")]
+    [InlineData("-12 445,68", "-12445.68")]
+    [InlineData("123,456,789.0", "123456789.0")]
+    [InlineData("0.00000000000000000001", "0.00000000000000000001")]
+    [InlineData("0,00000000000000000001", "0.00000000000000000001")]
+    public void ParseDifferentCulture_ShouldReturnParsedValueAsDecimal(string input, string expected)
     {
         decimal actualUs = ParseHelper.ParseDifferentCulture<decimal>(input, new CultureInfo("en-US"));
         decimal actualPl = ParseHelper.ParseDifferentCulture<decimal>(input, new CultureInfo("pl-PL"));
@@ -127,15 +127,15 @@ public class ParseHelperTests
         decimal actualFr = ParseHelper.ParseDifferentCulture<decimal>(input, new CultureInfo("fr"));
         decimal actualNqo = ParseHelper.ParseDifferentCulture<decimal>(input, new CultureInfo("nqo"));
 
-        Assert.Equal(expected, actualUs, 20);
-        Assert.Equal(expected, actualPl, 20);
-        Assert.Equal(expected, actualDe, 20);
-        Assert.Equal(expected, actualDe_CH, 20);
-        Assert.Equal(expected, actualAf, 20);
-        Assert.Equal(expected, actualAr, 20);
-        Assert.Equal(expected, actualAr_DZ, 20);
-        Assert.Equal(expected, actualFr, 20);
-        Assert.Equal(expected, actualNqo, 20);
+        Assert.Equal(expected, actualUs.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualPl.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualDe.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualDe_CH.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualAf.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualAr.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualAr_DZ.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualFr.ToString(CultureInfo.InvariantCulture));
+        Assert.Equal(expected, actualNqo.ToString(CultureInfo.InvariantCulture));
     }
 
     [Theory]
