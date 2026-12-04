@@ -13,10 +13,16 @@ public partial class SettingsViewModel : ObservableObject
     private Settings currentSettings = ISettingsService.DefaultSettings;
 
     [ObservableProperty]
-    private bool isUseOfflineDataSourceModeEnabled = false, isVibrationsEnabled = true, isVibrationsSupported = true;
+    public partial bool IsUseOfflineDataSourceModeEnabled { get; set; } = false;
 
     [ObservableProperty]
-    private int themeSelected;
+    public partial bool IsVibrationsEnabled { get; set; } = true;
+
+    [ObservableProperty]
+    public partial bool IsVibrationsSupported { get; set; } = true;
+
+    [ObservableProperty]
+    public partial int ThemeSelected { get; set; }
 
     public SettingsViewModel(IPreferencesService preferencesService, ISettingsService settingsService, IUiMessageService uiMessageService, IThemeService themeService)
     {

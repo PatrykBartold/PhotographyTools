@@ -15,16 +15,16 @@ public abstract partial class AstroLocationViewModel : SaveableViewModel
     protected readonly IPopupService popupService;
 
     [ObservableProperty]
-    private string locationName = string.Empty;
+    public partial string LocationName { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private DateTime selectedDate;
+    public partial DateTime SelectedDate { get; set; }
 
     [ObservableProperty]
-    private string dataSourceInfo = string.Empty;
+    public partial string DataSourceInfo { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private bool useOnlineData = true;
+    public partial bool UseOnlineData { get; set; } = true;
 
     public bool IsPopupPresented { get; protected set; } = false;
 

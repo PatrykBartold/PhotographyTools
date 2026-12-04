@@ -11,13 +11,13 @@ public partial class DofCalcViewModel : SaveableViewModel
     private readonly IUiMessageService messageService;
 
     [ObservableProperty]
-    private string toggleText = string.Empty;
+    public partial string ToggleText { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private DofCalcResult dofCalcResult;
+    public partial DofCalcResult DofCalcResult { get; set; }
 
     [ObservableProperty]
-    private DofCalcUserInput userInput;
+    public partial DofCalcUserInput UserInput { get; set; }
 
     public ImmutableArray<double> Apertures { get; }
 

@@ -11,16 +11,25 @@ public partial class MoonPhaseViewModel : AstroLocationViewModel
     private TimeSpan lastSelectedTime = TimeSpan.Zero;
 
     [ObservableProperty]
-    private TimeSpan selectedTime = new(DateTime.Now.TimeOfDay.Hours, DateTime.Now.TimeOfDay.Minutes, 0);
+    public partial TimeSpan SelectedTime { get; set; } = new(DateTime.Now.TimeOfDay.Hours, DateTime.Now.TimeOfDay.Minutes, 0);
 
     [ObservableProperty]
-    private string
-        moonPhaseName = string.Empty,
-        moonImage = string.Empty,
-        illuminationPerc = string.Empty,
-        moonAge = string.Empty,
-        moonriseDate = string.Empty,
-        moonsetDate = string.Empty;
+    public partial string MoonPhaseName { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MoonImage { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string IlluminationPerc { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MoonAge { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MoonriseDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MoonsetDate { get; set; } = string.Empty;
 
     static MoonPhaseViewModel()
     {

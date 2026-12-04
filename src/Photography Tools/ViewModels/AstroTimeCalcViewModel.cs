@@ -9,10 +9,25 @@ public partial class AstroTimeCalcViewModel : SaveableViewModel
     private readonly IUiMessageService messageService;
 
     [ObservableProperty]
-    private AstroTimeCalcUserInput userInput;
+    public partial AstroTimeCalcUserInput UserInput { get; set; }
 
     [ObservableProperty]
-    private double rule200, rule300, rule500, npfRuleH, npfRuleM, npfRuleS;
+    public partial double Rule200 { get; set; }
+
+    [ObservableProperty]
+    public partial double Rule300 { get; set; }
+
+    [ObservableProperty]
+    public partial double Rule500 { get; set; }
+
+    [ObservableProperty]
+    public partial double NpfRuleH { get; set; }
+
+    [ObservableProperty]
+    public partial double NpfRuleM { get; set; }
+
+    [ObservableProperty]
+    public partial double NpfRuleS { get; set; }
 
     public ImmutableArray<double> Apertures { get; } = ApertureConst.AllStops;
 
@@ -28,7 +43,7 @@ public partial class AstroTimeCalcViewModel : SaveableViewModel
 
         AstroTimeCalcUserInput? input = preferencesService?.GetDeserailizedPreference<AstroTimeCalcUserInput>(PreferencesKeys.AstroTimeCalcUserInputPreferencesKey);
 
-        userInput = input is not null && input.Validate() ? input : new()
+        UserInput = input is not null && input.Validate() ? input : new()
         {
             SelectedSensorName = SensorNames[0],
             Lens = new() { Aperture = Apertures[8], FocalLengthMM = 20 }

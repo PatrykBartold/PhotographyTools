@@ -7,22 +7,49 @@ namespace Photography_Tools.ViewModels;
 public partial class SunViewModel : AstroLocationViewModel
 {
     [ObservableProperty]
-    private string
-        sunriseDate = string.Empty,
-        sunsetDate = string.Empty,
-        morningGoldenHourStartDate = string.Empty,
-        morningGoldenHourEndDate = string.Empty,
-        eveningGoldenHourStartDate = string.Empty,
-        eveningGoldenHourEndDate = string.Empty,
-        morningBlueHourStartDate = string.Empty,
-        morningBlueHourEndDate = string.Empty,
-        eveningBlueHourStartDate = string.Empty,
-        eveningBlueHourEndDate = string.Empty,
-        morningCivilTwilightStartDate = string.Empty,
-        morningCivilTwilightEndDate = string.Empty,
-        eveningCivilTwilightStartDate = string.Empty,
-        eveningCivilTwilightEndDate = string.Empty,
-        upperTransitDate = string.Empty;
+    public partial string SunriseDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string SunsetDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MorningGoldenHourStartDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MorningGoldenHourEndDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EveningGoldenHourStartDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EveningGoldenHourEndDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MorningBlueHourStartDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MorningBlueHourEndDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EveningBlueHourStartDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EveningBlueHourEndDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MorningCivilTwilightStartDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string MorningCivilTwilightEndDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EveningCivilTwilightStartDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string EveningCivilTwilightEndDate { get; set; } = string.Empty;
+
+    [ObservableProperty]
+    public partial string UpperTransitDate { get; set; } = string.Empty;
 
     public SunViewModel([FromKeyedServices(KeyedServiceNames.OnlineAstroData)] IAstroDataService onlineAstroDataService, [FromKeyedServices(KeyedServiceNames.OfflineAstroData)] IAstroDataService offlineAstroDataService,
         IKeyValueStore<Place> locationsKeyValueStore, IPreferencesService preferencesService, IUiMessageService messageService, IPopupService popupService) : base(onlineAstroDataService, offlineAstroDataService, locationsKeyValueStore,

@@ -15,10 +15,13 @@ public partial class NDFilterCalcViewModel : SaveableViewModel
     private TimeSpan inputTime, resultTime;
 
     [ObservableProperty]
-    private string resultTimeText = string.Empty, filterToAddName;
+    public partial string ResultTimeText { get; set; } = string.Empty;
 
     [ObservableProperty]
-    private NDFilterCalcUserInput userInput;
+    public partial string FilterToAddName { get; set; }
+
+    [ObservableProperty]
+    public partial NDFilterCalcUserInput UserInput { get; set; }
 
     public ImmutableArray<string> AvaliableNDFiltersNames { get; }
 
@@ -35,7 +38,7 @@ public partial class NDFilterCalcViewModel : SaveableViewModel
         FilterToAddName = AvaliableNDFiltersNames[0];
 
         NDFilterCalcUserInput? input = preferencesService.GetDeserailizedPreference<NDFilterCalcUserInput>(PreferencesKeys.NDFilterCalcUserInputPreferencesKey);
-        userInput = input is not null && input.Validate() ? input : new() { TimeText = ShutterSpeedConst.AllShutterSpeedsNamesSorted[9], NdFilters = [] };
+        UserInput = input is not null && input.Validate() ? input : new() { TimeText = ShutterSpeedConst.AllShutterSpeedsNamesSorted[9], NdFilters = [] };
 
         CalculateTime();
     }

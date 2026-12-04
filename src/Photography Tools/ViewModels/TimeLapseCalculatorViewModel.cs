@@ -6,7 +6,7 @@ public partial class TimeLapseCalculatorViewModel : SaveableViewModel
     private const double ClipFrameRateFPSMin = 0, ClipFrameRateFPSMax = 10_000_000;
 
     [ObservableProperty]
-    private TimeLapseUserInput userInput;
+    public partial TimeLapseUserInput UserInput { get; set; }
 
     public TimeLapseCalculatorViewModel(IPreferencesService preferencesService) : base(preferencesService)
     {
